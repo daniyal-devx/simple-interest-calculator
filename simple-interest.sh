@@ -1,29 +1,28 @@
-#!/usr/bin/env bash
-# simple-interest.sh
-# Simple script to calculate Simple Interest
+   #!/bin/bash
+   # This script calculates simple interest given principal,
+   # annual rate of interest and time period in years.
 
-echo "=== Simple Interest Calculator ==="
+   # Do not use this in production. Sample purpose only.
 
-# Take inputs
-read -p "Enter Principal Amount (P): " P
-read -p "Enter Annual Interest Rate (%) (R): " R
-read -p "Enter Time in Years (T): " T
+   # Author: Upkar Lidder (IBM)
+   # Additional Authors:
+   # <your GitHub username>
 
-# Check if inputs are numeric
-if ! [[ $P =~ ^[0-9]+([.][0-9]+)?$ && $R =~ ^[0-9]+([.][0-9]+)?$ && $T =~ ^[0-9]+([.][0-9]+)?$ ]]; then
-  echo "❌ Invalid input. Please enter numbers only."
-  exit 1
-fi
+   # Input:
+   # p, principal amount
+   # t, time period in years
+   # r, annual rate of interest
 
-# Calculate simple interest
-SI=$(echo "scale=2; $P * $R * $T / 100" | bc)
-TOTAL=$(echo "scale=2; $P + $SI" | bc)
+   # Output:
+   # simple interest = p*t*r
 
-# Print result
-echo ""
-echo "Principal : $P"
-echo "Rate (%)  : $R"
-echo "Time (yrs): $T"
-echo "---------------------------"
-echo "Simple Interest : $SI"
-echo "Total Amount    : $TOTAL"
+   echo "Enter the principal:"
+   read p
+   echo "Enter rate of interest per year:"
+   read r
+   echo "Enter time period in years:"
+   read t
+
+   s=`expr $p \* $t \* $r / 100`
+   echo "The simple interest is: "
+   echo $s
